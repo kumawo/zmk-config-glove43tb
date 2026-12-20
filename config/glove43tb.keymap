@@ -6,8 +6,8 @@
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
-#include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 
 &mt {
@@ -160,6 +160,7 @@
         };
 
         // 1クリックで2回トリガーされても接続先が1つだけ進むよう、400ms以内の連続切替を無視する
+
         bt_step: bt_step {
             compatible = "zmk,behavior-bt-step";
             display-name = "BT Step";
@@ -168,6 +169,7 @@
         };
 
         // 音量を上げる方向(FUNCTION の C_VOLUME_UP と同じ向き)に回すと次の接続先
+
         encoder_bt_step: encoder_bt_step {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -175,6 +177,7 @@
         };
 
         // トラックボールの低速時の倍率プリセット (glove43tb_R.overlay の min-gain-percents)
+
         ptr_preset: ptr_preset {
             compatible = "zmk,behavior-pointer-preset";
             display-name = "Pointer Preset";
@@ -187,10 +190,10 @@
 
         default_layer {
             bindings = <
-&kp Q             &kp W         &kp E         &kp R                    &kp T                                                     &kp Y        &kp U  &kp I      &kp O    &kp P
-&kp A             &kp S         &kp D         &kp F                    &kp G        &kp LS(LG(S))                &kp LEFT_SHIFT  &kp H        &kp J  &kp K      &kp L    &lt 5 SEMICOLON
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                    &kp B        &kp TAB                      &kp RCTRL       &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
-&mt LCTRL ESC     &kp LEFT_ALT  &kp LEFT_WIN  &lt_to_layer_0 6 LANG2   &lt 1 SPACE  &lt_to_layer_0 5 LANG1       &kp BACKSPACE   &lt 2 ENTER                             &kp DEL
+&kp Q             &kp W         &kp E         &kp R                   &kp T                                                    &kp Y        &kp U  &kp I      &kp O    &kp P
+&kp A             &kp S         &kp D         &kp F                   &kp G        &kp LS(LG(S))               &kp LEFT_SHIFT  &kp H        &kp J  &kp K      &kp L    &lt 5 SEMICOLON
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                   &kp B        &kp TAB                     &kp DELETE      &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
+&mt LCTRL ESC     &kp LEFT_ALT  &kp LEFT_WIN  &lt_to_layer_0 6 LANG2  &lt 1 SPACE  &lt_to_layer_0 5 LANG1      &kp BACKSPACE   &lt 2 ENTER                             &kp RCTRL
             >;
 
             sensor-bindings = <&mouse_wheel_scroll SCRL_DOWN SCRL_UP>;
@@ -198,10 +201,10 @@
 
         FUNCTION {
             bindings = <
-&kp F1      &kp F2          &kp F3          &kp F4           &kp F5                                   &kp F6    &kp F7          &kp F8          &kp F9           &kp F10
-&kp ESCAPE  &trans          &kp UP_ARROW    &mo 5            &kp DELETE     &trans        &kp F13     &mkp MB4  &mkp MB1        &kp UP_ARROW    &mkp MB2         &lt_mkp 5 MB3
-&trans      &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp BACKSPACE  &trans        &kp F11     &mkp MB5  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp F12
-&trans      &trans          &trans          &kp LC(X)        &kp LC(C)      &kp LC(V)     &trans      &trans                                                     &gresc
+&kp F1      &kp F2          &kp F3          &kp F4           &kp F5                                 &kp F6    &kp F7          &kp F8          &kp F9           &kp F10
+&kp ESCAPE  &trans          &kp UP_ARROW    &mo 5            &kp DELETE     &trans         &kp F13  &mkp MB4  &mkp MB1        &kp UP_ARROW    &mkp MB2         &lt_mkp 5 MB3
+&trans      &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp BACKSPACE  &trans         &kp F11  &mkp MB5  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp F12
+&trans      &trans          &trans          &kp LC(X)        &kp LC(C)      &kp LC(V)      &trans   &trans                                                     &gresc
             >;
 
             sensor-bindings = <&sensor_rotate_kp C_VOLUME_DOWN C_VOLUME_UP>;
@@ -209,16 +212,16 @@
 
         NUM {
             bindings = <
-&kp DOUBLE_QUOTES         &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp ASTERISK                                                &kp LEFT_PARENTHESIS  &kp EXCLAMATION  &kp CARET  &kp LEFT_BRACKET  &kp DOLLAR
-&kp COLON                 &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp RIGHT_BRACKET  &kp LC(LA(KP_NUMBER_0))      &kp AT_SIGN   &kp BACKSLASH         &kp MINUS        &kp PLUS   &kp HASH          &kp SINGLE_QUOTE
-&mt LEFT_SHIFT UNDERSCORE &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp RIGHT_BRACE    &kp EQUAL                    &kp LS(INT3)  &kp PIPE              &kp LS(INT1)     &kp EQUAL  &kp LEFT_BRACE    &kp QUESTION
-&trans                    &kp NUMBER_0  &kp DOT       &kp LC(X)     &kp LC(C)          &kp LC(V)                    &trans        &trans                                                                     &kp DEL
+&kp DOUBLE_QUOTES          &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp ASTERISK                                                  &kp LEFT_PARENTHESIS  &kp EXCLAMATION  &kp CARET  &kp LEFT_BRACKET  &kp DOLLAR
+&kp COLON                  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp RIGHT_BRACKET  &kp LC(LA(KP_NUMBER_0))      &kp AT_SIGN   &kp BACKSLASH         &kp MINUS        &kp PLUS   &kp HASH          &kp SINGLE_QUOTE
+&mt LEFT_SHIFT UNDERSCORE  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp RIGHT_BRACE    &kp EQUAL                    &kp LS(INT3)  &kp PIPE              &kp LS(INT1)     &kp EQUAL  &kp LEFT_BRACE    &kp QUESTION
+&trans                     &kp NUMBER_0  &kp DOT       &kp LC(X)     &kp LC(C)          &kp LC(V)                    &trans        &trans                                                              &kp DEL
             >;
         };
 
         ARROW {
             bindings = <
-&kp ESCAPE      &kp LC(LS(TAB))         &kp UP_ARROW    &kp LC(TAB)              &kp PAGE_UP                         &trans  &trans  &trans  &trans  &trans
+&kp ESCAPE      &kp LC(LS(TAB))         &kp UP_ARROW    &kp LC(TAB)              &kp PAGE_UP                        &trans  &trans  &trans  &trans  &trans
 &kp HOME        &kp LEFT_ARROW          &kp DOWN_ARROW  &kp RIGHT_ARROW          &kp END        &trans      &trans  &trans  &trans  &trans  &trans  &trans
 &kp LEFT_SHIFT  &kp LG(LS(LEFT_ARROW))  &trans          &kp LG(LS(RIGHT_ARROW))  &kp PAGE_DOWN  &trans      &trans  &trans  &trans  &trans  &trans  &trans
 &trans          &trans                  &trans          &trans                   &trans         &trans      &trans  &trans                          &trans
@@ -227,10 +230,10 @@
 
         MOUSE {
             bindings = <
-&trans  &trans  &trans  &trans       &trans                                   &trans     &trans    &trans  &trans    &trans
-&trans  &trans  &trans  &lt 5 RCTRL  &trans     &trans         &mkp MB3       &mkp MB4   &mkp MB1  &trans  &mkp MB2  &lt_mkp 5 MB3
-&trans  &trans  &trans  &trans       &trans     &trans         &trans         &mkp MB5   &trans    &trans  &trans    &trans
-&trans  &trans  &trans  &kp LC(X)    &kp LC(C)  &kp LC(V)      &trans         &trans                                 &trans
+&trans  &trans  &trans  &trans       &trans                              &trans    &trans    &trans  &trans    &trans
+&trans  &trans  &trans  &lt 5 RCTRL  &trans     &trans         &mkp MB3  &mkp MB4  &mkp MB1  &trans  &mkp MB2  &lt_mkp 5 MB3
+&trans  &trans  &trans  &trans       &trans     &trans         &trans    &mkp MB5  &trans    &trans  &trans    &trans
+&trans  &trans  &trans  &kp LC(X)    &kp LC(C)  &kp LC(V)      &trans    &trans                                &trans
             >;
         };
 
@@ -245,22 +248,23 @@
 
         layer_6 {
             bindings = <
-&ptr_preset 0   &ptr_preset 1 &ptr_preset 2 &trans        &trans                          &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&trans          &trans        &trans        &trans        &trans    &trans        &trans  &out OUT_TOG  &trans        &trans        &trans        &trans
-&bt BT_CLR_ALL  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &ind_con  &ind_bat      &trans  &trans        &trans        &trans        &trans        &bt BT_CLR
-&trans          &bootloader   &trans        &trans        &trans    &trans        &trans  &trans                                                  &bootloader
+&ptr_preset 0   &ptr_preset 1  &ptr_preset 2  &trans        &trans                          &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
+&trans          &trans         &trans         &trans        &trans    &trans        &trans  &out OUT_TOG  &trans        &trans        &trans        &trans
+&bt BT_CLR_ALL  &kp NUMBER_1   &kp NUMBER_2   &kp NUMBER_3  &ind_con  &ind_bat      &trans  &trans        &trans        &trans        &trans        &bt BT_CLR
+&trans          &bootloader    &trans         &trans        &trans    &trans        &trans  &trans                                                  &bootloader
             >;
 
             sensor-bindings = <&encoder_bt_step>;
         };
 
         // 7-10: Mac 用 (BT プロファイル 3,4 接続時に src/os_layer.c が MAC を自動で有効化)
+
         MAC {
             bindings = <
-&trans         &trans  &trans        &trans  &trans                                           &trans  &trans  &trans  &trans  &trans
-&trans         &trans  &trans        &trans  &trans  &kp LG(LC(LS(NUMBER_4)))       &trans  &trans  &trans  &trans  &trans  &trans
-&trans         &trans  &trans        &trans  &trans  &trans                         &trans  &trans  &trans  &trans  &trans  &trans
-&mt LGUI ESC   &trans  &kp LCTRL     &trans  &trans  &trans                         &trans  &trans                          &trans
+&trans        &trans  &trans     &trans  &trans                                        &trans  &trans  &trans  &trans  &trans
+&trans        &trans  &trans     &trans  &trans  &kp LG(LC(LS(NUMBER_4)))      &trans  &trans  &trans  &trans  &trans  &trans
+&trans        &trans  &trans     &trans  &trans  &trans                        &trans  &trans  &trans  &trans  &trans  &trans
+&mt LGUI ESC  &trans  &kp LCTRL  &trans  &trans  &trans                        &trans  &trans                          &trans
             >;
         };
 
@@ -283,12 +287,13 @@
         };
 
         // MAC より上に置くため、NUM の Win 位置(.) と内側キーをここで戻す
+
         MAC_NUM {
             bindings = <
-&trans  &trans        &trans   &trans     &trans                                       &trans  &trans  &trans  &trans  &trans
-&trans  &trans        &trans   &trans     &trans     &kp LC(LA(KP_NUMBER_0))   &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans        &trans   &trans     &trans     &trans                    &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans        &kp DOT  &kp LG(X)  &kp LG(C)  &kp LG(V)                 &trans  &trans                          &trans
+&trans  &trans  &trans   &trans     &trans                                          &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans   &trans     &trans     &kp LC(LA(KP_NUMBER_0))      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans   &trans     &trans     &trans                       &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &kp DOT  &kp LG(X)  &kp LG(C)  &kp LG(V)                    &trans  &trans                          &trans
             >;
         };
     };
