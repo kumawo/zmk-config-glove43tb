@@ -29,7 +29,7 @@ layers:
   - V
   - B
   - TAB
-  - RCTRL
+  - DELETE
   - N
   - M
   - ','
@@ -43,7 +43,7 @@ layers:
   - {t: '&to_layer_0 LANG1', h: SCROLL}
   - BACKSPACE
   - {t: ENTER, h: NUM}
-  - DEL
+  - RCTRL
   FUNCTION:
   - F1
   - F2
